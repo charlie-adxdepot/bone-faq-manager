@@ -1,0 +1,555 @@
+/* Bone FAQ Manager — front end. Every selector is scoped to .bfaq and resets
+   the properties themes / Elementor kits commonly set on buttons, inputs and headings.
+   Colours and fonts follow the bonetimber.com.au Elementor kit: ink #1E1E1E,
+   amber #FFBA59, teal #26675F, cream #FFF7EE; Monument (site-hosted) for display
+   type, Work Sans for body copy. */
+
+.bfaq {
+	--bfaq-ink: #1e1e1e;
+	--bfaq-amber: #ffba59;
+	--bfaq-teal: #26675f;
+	--bfaq-cream: #fff7ee;
+	--bfaq-sand: #e8e2d9;
+	--bfaq-stone: #bdb5a3;
+
+	--bfaq-font-display: "Monument", "Monument Extended", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+	--bfaq-font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+
+	/* Light (cream) scheme is the base; .bfaq--dark and .bfaq--inherit override it. */
+	--bfaq-bg: var(--bfaq-cream);
+	--bfaq-text: var(--bfaq-ink);
+	--bfaq-muted: #4b4740;
+	--bfaq-eyebrow: var(--bfaq-teal);
+	--bfaq-border: var(--bfaq-sand);
+	--bfaq-item-bg: #fff;
+	--bfaq-item-border: var(--bfaq-sand);
+	--bfaq-field: var(--bfaq-stone);
+	--bfaq-input-bg: #fff;
+	--bfaq-link: var(--bfaq-teal);
+	--bfaq-icon-bg: var(--bfaq-cream);
+	--bfaq-contact-bg: var(--bfaq-ink);
+	--bfaq-contact-text: var(--bfaq-cream);
+	--bfaq-contact-title: var(--bfaq-amber);
+	--bfaq-accent: var(--bfaq-amber);
+	--bfaq-accent-text: var(--bfaq-ink);
+	--bfaq-radius: 6px;
+	--bfaq-radius-sm: 4px;
+
+	box-sizing: border-box;
+	width: 100%;
+	padding: 32px 16px 24px;
+	background: var(--bfaq-bg);
+	color: var(--bfaq-text);
+	border: 1px solid var(--bfaq-border);
+	border-radius: var(--bfaq-radius);
+	font-family: var(--bfaq-font-body);
+	font-size: 16px;
+	line-height: 1.55;
+	text-align: left;
+}
+
+.bfaq--dark {
+	--bfaq-bg: var(--bfaq-ink);
+	--bfaq-text: var(--bfaq-cream);
+	--bfaq-muted: #d6cfc2;
+	--bfaq-eyebrow: var(--bfaq-amber);
+	--bfaq-border: rgba(255, 247, 238, .1);
+	--bfaq-item-bg: rgba(255, 247, 238, .04);
+	--bfaq-item-border: rgba(255, 247, 238, .1);
+	--bfaq-field: rgba(255, 247, 238, .28);
+	--bfaq-input-bg: rgba(255, 247, 238, .06);
+	--bfaq-link: var(--bfaq-amber);
+	--bfaq-icon-bg: rgba(255, 247, 238, .08);
+	--bfaq-contact-bg: rgba(255, 247, 238, .06);
+	--bfaq-contact-text: var(--bfaq-cream);
+}
+
+.bfaq--inherit {
+	--bfaq-bg: transparent;
+	--bfaq-text: inherit;
+	--bfaq-muted: inherit;
+	--bfaq-border: rgba(128, 128, 128, .3);
+	--bfaq-item-bg: transparent;
+	--bfaq-item-border: rgba(128, 128, 128, .25);
+	--bfaq-field: rgba(128, 128, 128, .5);
+	--bfaq-input-bg: transparent;
+	--bfaq-link: inherit;
+	--bfaq-icon-bg: rgba(128, 128, 128, .12);
+}
+
+.bfaq--flat {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+.bfaq *,
+.bfaq *::before,
+.bfaq *::after {
+	box-sizing: border-box;
+}
+
+.bfaq [hidden] {
+	display: none !important;
+}
+
+/* Header */
+.bfaq .bfaq__header {
+	margin: 0 0 28px;
+}
+
+.bfaq .bfaq__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 14px;
+	font-family: var(--bfaq-font-display);
+	font-size: 11px;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--bfaq-eyebrow);
+}
+
+.bfaq .bfaq__eyebrow::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 28px;
+	height: 3px;
+	background: var(--bfaq-amber);
+}
+
+.bfaq .bfaq__title {
+	margin: 0 0 14px;
+	padding: 0;
+	font-family: var(--bfaq-font-display);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: normal;
+	text-transform: uppercase;
+	overflow-wrap: break-word;
+	color: var(--bfaq-text);
+}
+
+.bfaq .bfaq__intro {
+	max-width: 62ch;
+	margin: 0;
+	font-size: 16px;
+	color: var(--bfaq-muted);
+}
+
+/* Search */
+.bfaq .bfaq__search {
+	margin: 0 0 14px;
+}
+
+.bfaq .bfaq__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"] {
+	display: block;
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	font: inherit;
+	font-family: var(--bfaq-font-body);
+	font-size: 16px;
+	line-height: 1.25;
+	outline: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+/* Themes and Elementor Site Settings style every input (often with high-specificity
+   or !important rules), so the search box's colours are forced here. */
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"],
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]:hover,
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]:focus,
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]:active {
+	padding: 14px 18px 14px 46px !important;
+	color: var(--bfaq-text) !important;
+	-webkit-text-fill-color: var(--bfaq-text) !important;
+	caret-color: var(--bfaq-text) !important;
+	background-color: var(--bfaq-input-bg) !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23999080' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: 16px 50% !important;
+	background-size: 18px 18px !important;
+	border: 1px solid var(--bfaq-field) !important;
+	border-radius: var(--bfaq-radius-sm) !important;
+	box-shadow: none !important;
+	transition: border-color .15s, box-shadow .15s;
+}
+
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]:focus {
+	border-color: var(--bfaq-amber) !important;
+	box-shadow: 0 0 0 3px rgba(255, 186, 89, .35) !important;
+}
+
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]::placeholder {
+	color: var(--bfaq-muted) !important;
+	-webkit-text-fill-color: var(--bfaq-muted) !important;
+	opacity: .75 !important;
+}
+
+/* Browser autofill paints its own background; cover it with the field background. */
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]:-webkit-autofill {
+	-webkit-box-shadow: 0 0 0 100px var(--bfaq-bg) inset !important;
+	box-shadow: 0 0 0 100px var(--bfaq-bg) inset !important;
+}
+
+.bfaq.bfaq .bfaq__search input.bfaq__search-input[type="search"]::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+/* Filter pills */
+.bfaq .bfaq__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 20px;
+}
+
+.bfaq .bfaq__pill {
+	display: inline-flex;
+	align-items: center;
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 8px 14px;
+	font: inherit;
+	font-family: var(--bfaq-font-body);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--bfaq-text);
+	background: transparent;
+	border: 1px solid var(--bfaq-field);
+	border-radius: var(--bfaq-radius-sm);
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color .15s, color .15s, border-color .15s;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.bfaq .bfaq__pill:hover,
+.bfaq .bfaq__pill:focus {
+	color: var(--bfaq-text);
+	background: var(--bfaq-item-bg);
+	border-color: var(--bfaq-text);
+}
+
+.bfaq .bfaq__pill.is-active,
+.bfaq .bfaq__pill.is-active:hover,
+.bfaq .bfaq__pill.is-active:focus {
+	color: var(--bfaq-accent-text);
+	background: var(--bfaq-accent);
+	border-color: var(--bfaq-accent);
+}
+
+.bfaq .bfaq__pill:focus-visible,
+.bfaq .bfaq__q:focus-visible,
+.bfaq .bfaq__button:focus-visible {
+	outline: 2px solid var(--bfaq-amber);
+	outline-offset: 2px;
+}
+
+/* Accordion */
+.bfaq .bfaq__list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+}
+
+.bfaq .bfaq__item {
+	display: block;
+	margin: 0;
+	padding: 0;
+	background: var(--bfaq-item-bg);
+	border: 1px solid var(--bfaq-item-border);
+	border-left: 4px solid transparent;
+	border-radius: var(--bfaq-radius-sm);
+	transition: border-color .15s, box-shadow .15s;
+}
+
+.bfaq .bfaq__item:hover {
+	box-shadow: 0 4px 14px rgba(30, 30, 30, .07);
+}
+
+.bfaq .bfaq__item[open] {
+	border-left-color: var(--bfaq-amber);
+	box-shadow: 0 6px 20px rgba(30, 30, 30, .08);
+}
+
+.bfaq--dark .bfaq__item:hover,
+.bfaq--dark .bfaq__item[open] {
+	box-shadow: none;
+}
+
+.bfaq .bfaq__q {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 18px 18px 18px 16px;
+	font-family: var(--bfaq-font-body);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--bfaq-text);
+	background: transparent;
+	list-style: none;
+	cursor: pointer;
+	user-select: none;
+}
+
+.bfaq .bfaq__q::-webkit-details-marker,
+.bfaq .bfaq__q::marker {
+	display: none;
+	content: "";
+}
+
+/* Plus/minus inside a round badge; turns amber when the item is open. */
+.bfaq .bfaq__icon {
+	position: relative;
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	color: var(--bfaq-text);
+	background: var(--bfaq-icon-bg);
+	border-radius: 50%;
+	transition: background-color .2s, color .2s;
+}
+
+.bfaq .bfaq__icon::before,
+.bfaq .bfaq__icon::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 12px;
+	height: 2px;
+	margin: -1px 0 0 -6px;
+	background: currentColor;
+	border-radius: 1px;
+	transition: transform .2s ease;
+}
+
+.bfaq .bfaq__icon::after {
+	transform: rotate(90deg);
+}
+
+.bfaq .bfaq__q:hover .bfaq__icon,
+.bfaq .bfaq__item[open] .bfaq__icon {
+	color: var(--bfaq-ink);
+	background: var(--bfaq-amber);
+}
+
+.bfaq .bfaq__item[open] .bfaq__icon::after {
+	transform: rotate(0deg);
+}
+
+.bfaq .bfaq__a {
+	padding: 0 62px 20px 16px;
+	color: var(--bfaq-muted);
+	font-size: 15.5px;
+	line-height: 1.65;
+}
+
+.bfaq .bfaq__item[open] .bfaq__a {
+	animation: bfaq-in .2s ease;
+}
+
+.bfaq .bfaq__a > :first-child {
+	margin-top: 0;
+}
+
+.bfaq .bfaq__a > :last-child {
+	margin-bottom: 0;
+}
+
+.bfaq .bfaq__a p,
+.bfaq .bfaq__a ul,
+.bfaq .bfaq__a ol {
+	margin: 0 0 .8em;
+}
+
+.bfaq .bfaq__a strong,
+.bfaq .bfaq__a b {
+	color: var(--bfaq-text);
+}
+
+.bfaq .bfaq__a a {
+	color: var(--bfaq-link);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--bfaq-amber);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+.bfaq .bfaq__a a:hover {
+	color: var(--bfaq-text);
+}
+
+.bfaq .bfaq__a img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--bfaq-radius-sm);
+}
+
+@keyframes bfaq-in {
+	from { opacity: 0; transform: translateY(-4px); }
+	to   { opacity: 1; transform: none; }
+}
+
+.bfaq .bfaq__empty {
+	margin: 0;
+	padding: 28px 16px;
+	text-align: center;
+	color: var(--bfaq-muted);
+	border: 1px dashed var(--bfaq-field);
+	border-radius: var(--bfaq-radius-sm);
+}
+
+/* Contact */
+.bfaq .bfaq__contact {
+	margin-top: 32px;
+	padding: 28px 20px;
+	text-align: center;
+	color: var(--bfaq-contact-text);
+	background: var(--bfaq-contact-bg);
+	border-radius: var(--bfaq-radius-sm);
+}
+
+.bfaq--inherit .bfaq__contact {
+	--bfaq-contact-bg: transparent;
+	--bfaq-contact-text: inherit;
+	--bfaq-contact-title: inherit;
+	border: 1px solid var(--bfaq-border);
+}
+
+.bfaq .bfaq__contact-title {
+	margin: 0 0 8px;
+	font-family: var(--bfaq-font-display);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-transform: uppercase;
+	color: var(--bfaq-contact-title);
+}
+
+.bfaq .bfaq__contact-text {
+	max-width: 52ch;
+	margin: 0 auto 20px;
+	color: var(--bfaq-contact-text);
+	opacity: .9;
+}
+
+.bfaq .bfaq__contact-text a {
+	color: inherit;
+	text-decoration-color: var(--bfaq-amber);
+}
+
+.bfaq .bfaq__button,
+.bfaq .bfaq__button:visited {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	padding: 15px 32px;
+	font-family: var(--bfaq-font-display);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+	text-decoration: none;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: var(--bfaq-accent-text);
+	background: var(--bfaq-accent);
+	border: 0;
+	border-radius: var(--bfaq-radius-sm);
+	box-shadow: none;
+	transition: filter .15s, transform .15s;
+}
+
+.bfaq .bfaq__button:hover,
+.bfaq .bfaq__button:focus {
+	color: var(--bfaq-accent-text);
+	text-decoration: none;
+	filter: brightness(.94);
+}
+
+.bfaq .bfaq__button:active {
+	transform: translateY(1px);
+}
+
+.bfaq .bfaq__button-icon {
+	flex: 0 0 auto;
+	transition: transform .15s;
+}
+
+.bfaq .bfaq__button:hover .bfaq__button-icon {
+	transform: translate(2px, -2px);
+}
+
+@media (min-width: 600px) {
+	.bfaq {
+		padding: 44px 40px 40px;
+	}
+	.bfaq.bfaq--flat {
+		padding: 0;
+	}
+	.bfaq .bfaq__title {
+		font-size: 32px;
+	}
+	.bfaq .bfaq__q {
+		padding: 20px 22px 20px 20px;
+	}
+	.bfaq .bfaq__a {
+		padding: 0 72px 22px 20px;
+	}
+	.bfaq .bfaq__contact {
+		padding: 36px 32px;
+	}
+	.bfaq .bfaq__contact-title {
+		font-size: 20px;
+	}
+	.bfaq .bfaq__button,
+	.bfaq .bfaq__button:visited {
+		width: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bfaq .bfaq__item[open] .bfaq__a { animation: none; }
+	.bfaq .bfaq__icon::before,
+	.bfaq .bfaq__icon::after { transition: none; }
+}
+
+.bfaq-notice {
+	padding: 12px 16px;
+	border: 1px dashed #c00;
+	color: #c00;
+	font-size: 14px;
+}
